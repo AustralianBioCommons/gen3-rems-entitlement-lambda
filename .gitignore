@@ -1,0 +1,8 @@
+.config/
+.DS_Store
+node_modules/
+cdk.out/
+dist/
+coverage/
+*.log
+*.tsbuildinfo  

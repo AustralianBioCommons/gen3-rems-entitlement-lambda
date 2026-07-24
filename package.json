@@ -1,0 +1,23 @@
+{
+  "name": "gen3-rems-entitlement",
+  "version": "0.1.0",
+  "description": "CDK stack for REMS entitlement sync Lambda — syncs REMS access approvals to Auth0 roles via Management API",
+  "main": "bin/deploy-entitlement.js",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "cdk": "cdk"
+  },
+  "bin": {
+    "deploy-entitlement": "bin/deploy-entitlement.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.1",
+    "aws-cdk": "^2.181.1",
+    "typescript": "~5.7.2"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.181.1",
+    "constructs": "^10.0.0"
+  }
+}

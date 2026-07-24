@@ -1,0 +1,65 @@
+{
+  "project": "ACDC",
+  "application": "rems-entitlement",
+  "owner": "BioCloud",
+  "naming": {
+    "namePrefix": "acdc-gen3",
+    "ssmPrefix": "/acdc",
+    "secretPrefix": "acdc"
+  },
+  "environments": {
+    "uat": {
+      "name": "uat",
+      "account": "__ACCOUNT_ID__",
+      "region": "ap-southeast-2"
+    },
+    "prod": {
+      "name": "prod",
+      "account": "__ACCOUNT_ID__",
+      "region": "ap-southeast-2"
+    }
+  },
+  "stages": [
+    {
+      "id": "AcdcEntitlementUat",
+      "stageName": "UAT",
+      "envKey": "uat",
+      "networkLookup": {
+        "vpcIdParameterName": "/acdc/uat/vpc-id",
+        "privateSubnetIdsParameterName": "/acdc/uat/private-subnet-ids",
+        "vpcCidr": "10.13.0.0/16",
+        "availabilityZones": [
+          "ap-southeast-2a",
+          "ap-southeast-2b"
+        ]
+      },
+      "entitlement": {
+        "enabled": true,
+        "auth0SecretName": "acdc/rems/auth0-management-api",
+        "logRetentionDays": 30,
+        "removalPolicy": "DESTROY"
+      }
+    },
+    {
+      "id": "AcdcEntitlementProd",
+      "stageName": "Production",
+      "envKey": "prod",
+      "networkLookup": {
+        "vpcIdParameterName": "/acdc/prod/vpc-id",
+        "privateSubnetIdsParameterName": "/acdc/prod/private-subnet-ids",
+        "vpcCidr": "10.14.0.0/16",
+        "availabilityZones": [
+          "ap-southeast-2a",
+          "ap-southeast-2b",
+          "ap-southeast-2c"
+        ]
+      },
+      "entitlement": {
+        "enabled": true,
+        "auth0SecretName": "acdc/rems/auth0-management-api",
+        "logRetentionDays": 90,
+        "removalPolicy": "RETAIN"
+      }
+    }
+  ]
+}
