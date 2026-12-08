@@ -53,10 +53,10 @@ jobs:
           ref: ${{ inputs.caller_ref != '' && inputs.caller_ref || github.ref }}
           path: caller
 
-      - name: Checkout gen3-rems-entitlement repo
+      - name: Checkout gen3-rems-entitlement-lambda repo
         uses: actions/checkout@v4
         with:
-          repository: AustralianBioCommons/gen3-rems-entitlement
+          repository: AustralianBioCommons/gen3-rems-entitlement-lambda
           ref: main
           path: entitlement
 
